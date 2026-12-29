@@ -152,6 +152,70 @@
         .info-loja p { margin-bottom: 6px; }
         .destaque-estoque { color: var(--rosa-principal); font-weight: 600; }
         footer { text-align: center; margin-top: 18px; font-size: 0.78rem; color: var(--texto-suave); }
+
+        /* Botões Flutuantes (Instagram em cima, WhatsApp embaixo) */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Efeito "leve up" ao passar o mouse ou tocar */
+        .float-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .float-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .float-insta {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+
+        .float-whats {
+            background-color: #25D366;
+        }
+
+        /* Ajuste fino para telas de celular */
+        @media (max-width: 480px) {
+            .floating-buttons {
+                bottom: 14px;
+                right: 14px;
+                gap: 10px;
+            }
+
+            .float-btn {
+                width: 48px;
+                height: 48px;
+            }
+
+            .float-btn svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+
     </style>
 </head>
 <body>
@@ -164,16 +228,7 @@
             <h1>Bella Glam</h1>
             <p class="subtitulo">✨ Garanta já os seus produtinhos favoritos com precinho especial! ✨</p>
 
-            <div class="botoes-sociais">
-                <a id="link-whats-geral" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-                    Chamar no WhatsApp
-                </a>
-                <a id="link-insta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    Siga no Instagram
-                </a>
-            </div>
+            
         </header>
 
         <main>
@@ -204,12 +259,30 @@
         </footer>
     </div>
 
+
+    <!-- Botões Flutuantes com SVG integrado -->
+    <div class="floating-buttons">
+        <a id="float-insta" href="#" target="_blank" class="float-btn float-insta" aria-label="Instagram">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+        </a>
+        <a id="float-whats" href="#" target="_blank" class="float-btn float-whats" aria-label="WhatsApp">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.926 9.926 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.664-1.037-5.168-2.922-7.053A9.904 9.904 0 0 0 12.031 2zm5.816 14.281c-.246.691-1.426 1.32-1.977 1.402-.508.078-1.152.113-1.859-.113-.43-.137-.98-.32-1.684-.625-2.961-1.277-4.895-4.258-5.043-4.453-.148-.195-1.203-1.602-1.203-3.055 0-1.453.762-2.168 1.031-2.461.27-.293.59-.367.785-.367.195 0 .391.004.562.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.195-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.605.172.293.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.293.148.465.125.637-.074.172-.195.738-.859.934-1.152.195-.293.391-.246.66-.148.27.098 1.719.812 2.012.961.293.148.492.223.562.348.074.125.074.715-.172 1.406z"/>
+            </svg>
+        </a>
+    </div>
+
+
     <script>
         // ==========================================
         // 1. CONFIGURAÇÕES DA LOJA (Edite aqui)
         // ==========================================
         const WHATSAPP_NUMERO = "5551991392767"; // Apenas números: 55 + DDD + Número
-        const INSTAGRAM_USER  = "bellaglam";     // Apenas o usuário sem @
+        const INSTAGRAM_USER  = "bellaglam.oficial.rs";     // Apenas o usuário sem @
         const PASTA_IMAGENS   = "img/";          // Pasta das fotos
         const EXTENSAO_PADRAO = ".jpg";          // .jpg ou .png
 
@@ -242,9 +315,9 @@
             { id: 18, categoria: "Pele",     nome: "Paleta de Corretivo e Iluminador Cremoso Fix It Pink 21 (Cor 01)", preco: "17,80", img: "Paleta_Corretivo_Iluminador_Cremoso.jpg" },
 
             // SKINCARE, CABELOS E ACESSÓRIOS (Fotos 19 a 24)
-            { id: 19, categoria: "Skincare", nome: "Creme para as Mãos Rosa Mosqueta Kyráv", preco: "6,66", img: "Creme_Maos_Rosa.jpg" },
+            { id: 19, categoria: "Skincare", nome: "Creme para as Mãos Rosa Mosqueta Kyráv (INDISPONÍVEL)", preco: "6,66", img: "Creme_Maos_Rosa.jpg" },
             { id: 20, categoria: "Skincare", nome: "Lenço Demaquilante Babasuper Tutti Frutti Super Poderes", preco: "8,38", img: "Lenco_Demaquilante.jpg" },
-            { id: 21, categoria: "Skincare", nome: "Óleo de Rosa Mosqueta 10ml 100% Puro Max Love", preco: "8,58", img: "Oleo_Rosa_Mosqueta.jpg" },
+            { id: 21, categoria: "Skincare", nome: "Óleo de Rosa Mosqueta 10ml 100% Puro Max Love (INDISPONÍVEL)", preco: "8,58", img: "Oleo_Rosa_Mosqueta.jpg" },
             { id: 22, categoria: "Skincare", nome: "Kit 5 Pincéis para Maquiagem Coelho", preco: "9,10", img: "Kit_Pinceis_Maq_Coelho.jpg" },
             { id: 23, categoria: "Skincare", nome: "Faixa de Cabelo para Maquiagem e Limpeza", preco: "9,78", img: "Faixa_Cabelo_Maq.jpg" },
             { id: 24, categoria: "Skincare", nome: "Escova Giz para Cabelos Mia Make (unidade)", preco: "12,45", img: "Escova_Giz_Cabelos_Make.jpg" }
@@ -253,8 +326,9 @@
         // ==========================================
         // 3. MOTOR DE RENDERIZAÇÃO E FILTROS
         // ==========================================
-        document.getElementById("link-whats-geral").href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Olá! Vim pelo catálogo online da Bella Glam e gostaria de reservar um produto.")}`;
-        document.getElementById("link-insta").href = `https://instagram.com/${INSTAGRAM_USER}`;
+        document.getElementById("float-whats").href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Olá! Vim pelo catálogo online da Bella Glam e gostaria de fazer um pedido.")}`;
+        document.getElementById("float-insta").href = `https://instagram.com/${INSTAGRAM_USER}`;
+
 
         const vitrine = document.getElementById("vitrine");
         const inputBusca = document.getElementById("busca");
