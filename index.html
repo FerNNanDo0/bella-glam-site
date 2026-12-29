@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Glam – Maquiagem & Skincare</title>
+
+     <!-- Ícone da aba do navegador (Favicon) e atalho de celular -->
+    <link rel="icon" type="image/png" href="img/logo_circle.png">
+    <link rel="apple-touch-icon" href="img/logo_circle.png">
+
+    <style>
+        :root {
+            --rosa-principal: #c2185b;
+            --rosa-medio: #e91e63;
+            --rosa-claro: #fce4ec;
+            --rosa-fundo: #fff5f8;
+            --dourado: #d4af37;
+            --texto-escuro: #333333;
+            --texto-suave: #666666;
+            --whatsapp: #25D366;
+            --branco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--rosa-fundo); color: var(--texto-escuro); line-height: 1.5; }
+        .container { max-width: 650px; margin: 0 auto; padding: 20px 15px; }
+
+        header { text-align: center; padding: 15px 0; }
+        .logo-container {
+            width: 115px; height: 115px; margin: 0 auto 12px;
+            border-radius: 50%; border: 3px solid var(--dourado);
+            overflow: hidden; box-shadow: 0 4px 15px rgba(194, 24, 91, 0.2);
+            background-color: var(--branco);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-container img { width: 100%; height: 100%; object-fit: cover; }
+        .logo-fallback { font-weight: 700; color: var(--rosa-principal); font-size: 1.1rem; }
+        h1 { font-size: 1.6rem; color: var(--rosa-principal); font-weight: 700; }
+        .subtitulo { font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 15px; }
+
+        .botoes-sociais { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px 20px; border-radius: 50px; text-decoration: none;
+            font-weight: 600; font-size: 0.95rem; transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-whatsapp { background-color: var(--whatsapp); color: var(--branco); }
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--branco);
+        }
+
+        .controles-vitrine { margin-bottom: 18px; }
+        .campo-busca {
+            width: 100%; padding: 10px 16px; border-radius: 25px;
+            border: 1px solid #f48fb1; outline: none; font-size: 0.9rem;
+            margin-bottom: 12px; background: var(--branco);
+        }
+        .campo-busca:focus { border-color: var(--rosa-principal); box-shadow: 0 0 0 3px rgba(233,30,99,0.1); }
+
+        .filtros {
+            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .filtros::-webkit-scrollbar { display: none; }
+        .btn-filtro {
+            background: var(--branco); border: 1px solid #f48fb1; color: var(--rosa-principal);
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+            cursor: pointer; white-space: nowrap; transition: all 0.2s;
+        }
+        .btn-filtro.ativo, .btn-filtro:hover {
+            background: var(--rosa-principal); color: var(--branco); border-color: var(--rosa-principal);
+        }
+
+        .grid-produtos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+        .card-produto {
+            background: var(--branco); border-radius: 15px; overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid var(--rosa-claro);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .produto-img-box {
+            width: 100%;
+            height: 185px;
+            background-color: #fce4ec;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--rosa-claro);
+        }
+
+        /* Imagem de fundo ampliada e desfocada para preencher as bordas */
+        .produto-img-bg {
+            position: absolute;
+            inset: -15px;
+            width: calc(100% + 30px);
+            height: calc(100% + 30px);
+            object-fit: cover;
+            filter: blur(12px) brightness(0.95);
+            opacity: 0.65;
+            z-index: 1;
+        }
+
+        /* Imagem principal inteira na frente */
+        .produto-img {
+            position: relative;
+            z-index: 2;
+            max-width: 92%;
+            max-height: 92%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .img-placeholder {
+            color: var(--rosa-principal); font-size: 0.85rem; font-weight: 600;
+            text-align: center; padding: 10px;
+        }
+        .produto-info {
+            padding: 10px; text-align: center; display: flex;
+            flex-direction: column; flex-grow: 1; justify-content: space-between;
+        }
+        .produto-categoria-tag {
+            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--texto-suave); margin-bottom: 3px;
+        }
+        .produto-nome { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+        .produto-preco { font-size: 1.05rem; font-weight: 700; color: var(--rosa-principal); margin-bottom: 8px; }
+        .btn-pedir {
+            background-color: var(--rosa-medio); color: var(--branco);
+            text-decoration: none; padding: 8px 10px; border-radius: 25px;
+            font-size: 0.8rem; font-weight: 600; display: inline-flex;
+            align-items: center; justify-content: center; gap: 5px;
+        }
+        .btn-pedir:hover { background-color: var(--rosa-principal); }
+
+        .aviso-vazio {
+            grid-column: 1 / -1; text-align: center; padding: 20px;
+            color: var(--texto-suave); font-size: 0.9rem;
+        }
+
+        .info-loja {
+            background: var(--branco); border-radius: 15px; padding: 15px;
+            margin-top: 25px; text-align: center; font-size: 0.85rem;
+            color: var(--texto-suave); border: 1px solid var(--rosa-claro);
+        }
+        .info-loja p { margin-bottom: 6px; }
+        .destaque-estoque { color: var(--rosa-principal); font-weight: 600; }
+        footer { text-align: center; margin-top: 18px; font-size: 0.78rem; color: var(--texto-suave); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-container" id="logo-box">
+                <img src="img/logo_circle.png" alt="Logo Bella Glam" onerror="this.parentElement.innerHTML='<span class=\'logo-fallback\'>Bella Glam</span>'">
+            </div>
+            <h1>Bella Glam</h1>
+            <p class="subtitulo">✨ Garanta já os seus produtinhos favoritos com precinho especial! ✨</p>
+
+            <div class="botoes-sociais">
+                <a id="link-whats-geral" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                    Chamar no WhatsApp
+                </a>
+                <a id="link-insta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Siga no Instagram
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div class="controles-vitrine">
+                <input type="text" id="busca" class="campo-busca" placeholder="🔍 Buscar produto (ex: Gloss, Pó, Cílios...)">
+                
+                <div class="filtros">
+                    <button class="btn-filtro ativo" data-cat="Todos">Todos</button>
+                    <button class="btn-filtro" data-cat="Olhos">👁️ Olhos</button>
+                    <button class="btn-filtro" data-cat="Lábios">💋 Lábios</button>
+                    <button class="btn-filtro" data-cat="Pele">✨ Pele</button>
+                    <button class="btn-filtro" data-cat="Skincare">🧴 Skincare & Acessórios</button>
+                </div>
+            </div>
+
+            <div id="vitrine" class="grid-produtos"></div>
+        </main>
+
+        <section class="info-loja">
+            <p class="destaque-estoque">🛍️ Estoque limitado! Reserve o seu antes que acabe!</p>
+            <p><strong>💳 Pagamento:</strong> Pix e Cartão | <strong>🚚 Entregamos!</strong></p>
+            <p><strong>🕒 Atendimento:</strong> Segunda a Sábado, das 09:00 às 19:00</p>
+            <p><strong>📍 Localização:</strong> Porto Alegre, RS</p>
+        </section>
+
+        <footer>
+            <p>© 2026 Bella Glam – Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. CONFIGURAÇÕES DA LOJA (Edite aqui)
+        // ==========================================
+        const WHATSAPP_NUMERO = "5551991392767"; // Apenas números: 55 + DDD + Número
+        const INSTAGRAM_USER  = "bellaglam";     // Apenas o usuário sem @
+        const PASTA_IMAGENS   = "img/";          // Pasta das fotos
+        const EXTENSAO_PADRAO = ".jpg";          // .jpg ou .png
+
+        // ==========================================
+        // 2. LISTA COMPLETA DE PRODUTOS (1 a 24)
+        // ==========================================
+        // Salve as fotos na pasta img/ como 1.jpg, 2.jpg, 3.jpg... seguindo o número ao lado de cada item:
+        const produtos = [
+            // OLHOS E SOBRANCELHAS (Fotos 1 a 6)
+            { id: 1,  categoria: "Olhos",    nome: "Lápis de Olho Preto c/ Apontador Mia Make", preco: "5,98", img: "Lapis_de_Olho_Preto.jpg" },
+            { id: 2,  categoria: "Olhos",    nome: "Cola p/ Cílios Postiços À Prova D'Água Preta Hello Mini", preco: "7,00", img: "Cola_Cilios_Posticos.jpg" },
+            { id: 3,  categoria: "Olhos",    nome: "Kit Lápis Universal de Sobrancelhas c/ Moldes Bella Femme", preco: "9,58", img: "Kit_Lapis_Universal.jpg" },
+            { id: 4,  categoria: "Olhos",    nome: "Gel Modelador para Sobrancelhas Brow Up! Kyráv", preco: "9,80", img: "Modelador_Sobrancelhas.jpg" },
+            { id: 5,  categoria: "Olhos",    nome: "Máscara de Cílios Max Volume We Candy", preco: "10,98", img: "Mascara_de_Cilios_Max_Volume.jpg"},
+            { id: 6,  categoria: "Olhos",    nome: "Cílios Postiços Magnéticos Sabrina Sato 5D (par avulso)", preco: "14,60", img: "Cilios_Post_Mag_Sabrina.jpg" },
+
+            // LÁBIOS (Fotos 7 a 11)
+            { id: 7,  categoria: "Lábios",   nome: "Brilho Labial Cheirinho de Morango Vivai", preco: "5,98", img: "Brilho_Labial_Morango.jpg" },
+            { id: 8,  categoria: "Lábios",   nome: "Lip Oil Vegano 24h Nude (Cor 803) Max Love", preco: "6,48", img: "Lip_Oil_Vegano.jpg" },
+            { id: 10, categoria: "Lábios",   nome: "Gloss Labial Colors We Candy", preco: "8,66", img: "gloss_we_candy_love.jpg" },
+            { id: 11, categoria: "Lábios",   nome: "Gloss Labial Split Gloss We Candy (unidade)", preco: "13,00", img: "Gloss_We_Candy.jpg" },
+
+            // PELE E PREPARAÇÃO (Fotos 12 a 18)
+            { id: 12, categoria: "Pele",     nome: "Pó Solto Banana Kyráv", preco: "8,98", img: "Po_Banana_Kyrav.jpg" },
+            { id: 13, categoria: "Pele",     nome: "Pó Solto Translúcido Kyráv", preco: "8,98", img: "Po_Translucido_Kyrav.jpg" },
+            { id: 14, categoria: "Pele",     nome: "Pó Banana Finalizador Vegano Max Love", preco: "9,58", img: "Po_Banana_Finalizador_Vegano.jpg" },
+            { id: 15, categoria: "Pele",     nome: "Primer Facial Vegano 3 em 1 Max Love", preco: "9,80", img: "Primer_Facial_Vegano.jpg" },
+            { id: 16, categoria: "Pele",     nome: "Blush Compacto Maçã do Amor Mia Make (unidade)", preco: "11,20", img: "Blush_Compacto_Maca.jpg" },
+            { id: 17, categoria: "Pele",     nome: "Corretivo Líquido Corrige+ Miss Rôse (Cor 05)", preco: "13,98", img: "Corretivo_Liquido_Corrige.jpg" },
+            { id: 18, categoria: "Pele",     nome: "Paleta de Corretivo e Iluminador Cremoso Fix It Pink 21 (Cor 01)", preco: "17,80", img: "Paleta_Corretivo_Iluminador_Cremoso.jpg" },
+
+            // SKINCARE, CABELOS E ACESSÓRIOS (Fotos 19 a 24)
+            { id: 19, categoria: "Skincare", nome: "Creme para as Mãos Rosa Mosqueta Kyráv", preco: "6,66", img: "Creme_Maos_Rosa.jpg" },
+            { id: 20, categoria: "Skincare", nome: "Lenço Demaquilante Babasuper Tutti Frutti Super Poderes", preco: "8,38", img: "Lenco_Demaquilante.jpg" },
+            { id: 21, categoria: "Skincare", nome: "Óleo de Rosa Mosqueta 10ml 100% Puro Max Love", preco: "8,58", img: "Oleo_Rosa_Mosqueta.jpg" },
+            { id: 22, categoria: "Skincare", nome: "Kit 5 Pincéis para Maquiagem Coelho", preco: "9,10", img: "Kit_Pinceis_Maq_Coelho.jpg" },
+            { id: 23, categoria: "Skincare", nome: "Faixa de Cabelo para Maquiagem e Limpeza", preco: "9,78", img: "Faixa_Cabelo_Maq.jpg" },
+            { id: 24, categoria: "Skincare", nome: "Escova Giz para Cabelos Mia Make (unidade)", preco: "12,45", img: "Escova_Giz_Cabelos_Make.jpg" }
+        ];
+
+        // ==========================================
+        // 3. MOTOR DE RENDERIZAÇÃO E FILTROS
+        // ==========================================
+        document.getElementById("link-whats-geral").href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Olá! Vim pelo catálogo online da Bella Glam e gostaria de reservar um produto.")}`;
+        document.getElementById("link-insta").href = `https://instagram.com/${INSTAGRAM_USER}`;
+
+        const vitrine = document.getElementById("vitrine");
+        const inputBusca = document.getElementById("busca");
+        const botoesFiltro = document.querySelectorAll(".btn-filtro");
+
+        let categoriaAtual = "Todos";
+        let termoBusca = "";
+
+        function renderizarProdutos() {
+            vitrine.innerHTML = "";
+
+            const filtrados = produtos.filter(p => {
+                const bateCategoria = categoriaAtual === "Todos" || p.categoria === categoriaAtual;
+                const bateBusca = p.nome.toLowerCase().includes(termoBusca.toLowerCase());
+                return bateCategoria && bateBusca;
+            });
+
+            if (filtrados.length === 0) {
+                vitrine.innerHTML = `<p class="aviso-vazio">Nenhum produto encontrado com "${termoBusca}".</p>`;
+                return;
+            }
+
+            filtrados.forEach(produto => {
+                const arquivoImg = produto.img ? produto.img : `${produto.id}${EXTENSAO_PADRAO}`;
+                const caminhoImg = `${PASTA_IMAGENS}${arquivoImg}`;
+
+                const mensagem = `Olá! Vim pelo site da Bella Glam e quero reservar:\n*${produto.nome}* (R$ ${produto.preco})`;
+                const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+
+                const cardHTML = `
+                    <div class="card-produto">
+                        
+                        <div class="produto-img-box">
+                            <img src="${caminhoImg}" alt="" class="produto-img-bg" aria-hidden="true" onerror="this.style.display='none'">
+                            <img src="${caminhoImg}" alt="${produto.nome}" class="produto-img" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\\'img-placeholder\\'>Foto ${produto.id}</span>'">
+                        </div>
+                        <div class="produto-info">
+                            <div>
+                                <div class="produto-categoria-tag">${produto.categoria}</div>
+                                <h3 class="produto-nome">${produto.nome}</h3>
+                                <p class="produto-preco">R$ ${produto.preco}</p>
+                            </div>
+                            <a href="${linkWhats}" target="_blank" rel="noopener noreferrer" class="btn-pedir">
+                                Reservar
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                vitrine.innerHTML += cardHTML;
+            });
+        }
+
+        botoesFiltro.forEach(btn => {
+            btn.addEventListener("click", () => {
+                botoesFiltro.forEach(b => b.classList.remove("ativo"));
+                btn.classList.add("ativo");
+                categoriaAtual = btn.getAttribute("data-cat");
+                renderizarProdutos();
+            });
+        });
+
+        inputBusca.addEventListener("input", (e) => {
+            termoBusca = e.target.value;
+            renderizarProdutos();
+        });
+
+        renderizarProdutos();
+    </script>
+
+</body>
+</html>
